@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELIOS-9 — Siêu Đô Thị Dị Năng (Open-World RP Portal)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070B14;
+      --bg-2: #0D1424;
+      --card: #111A2E;
+      --card-hover: #16223C;
+      --input: #0A101E;
+      --code: #060911;
+      --text: #EEF4FF;
+      --text-dim: #A6B8D6;
+      --muted: #6F82A6;
+      --cyan: #38BDF8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --cyan-border: rgba(56, 189, 248, 0.35);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.38);
+      --rose: #F43F5E;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --emerald: #10B981;
+      --border: rgba(148, 163, 184, 0.16);
+      --radius: 14px;
+      --font-head: 'Space Grotesk', 'Be Vietnam Pro', sans-serif;
+      --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      line-height: 1.65;
+      background:
+        radial-gradient(ellipse 65% 40% at 15% 0%, rgba(56, 189, 248, 0.13), transparent 60%),
+        radial-gradient(ellipse 55% 38% at 85% 6%, rgba(245, 158, 11, 0.11), transparent 58%),
+        linear-gradient(180deg, #070B14 0%, #0A1020 55%, #060911 100%);
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 12px 0; flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-head); font-weight: 700; font-size: 1.15rem;
+      letter-spacing: 0.06em; color: var(--text); display: flex; align-items: center; gap: 10px;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--cyan); box-shadow: 0 0 12px var(--cyan);
+    }
+    .nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav a {
+      color: var(--text-dim); text-decoration: none; font-size: 0.88rem; font-weight: 500;
+      padding: 6px 11px; border-radius: 8px; transition: all 0.18s ease;
+    }
+    .nav a:hover { color: var(--text); background: var(--cyan-soft); }
+
+    /* Hero */
+    .hero { padding: 48px 0 32px; border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--cyan); background: var(--cyan-soft); border: 1px solid var(--cyan-border);
+      padding: 5px 12px; border-radius: 99px; margin-bottom: 14px;
+    }
+    h1 {
+      font-family: var(--font-head); font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.12; margin: 0 0 14px; letter-spacing: -0.02em;
+    }
+    h1 span { color: var(--cyan); }
+    .lead { color: var(--text-dim); max-width: 780px; font-size: 1.02rem; margin: 0 0 22px; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .badge {
+      font-size: 0.82rem; padding: 5px 11px; border-radius: 8px;
+      background: var(--card); border: 1px solid var(--border); color: var(--text-dim);
+    }
+    .badge strong { color: var(--amber); }
+
+    /* Sections */
+    section { padding: 40px 0; border-bottom: 1px solid var(--border); }
+    h2 {
+      font-family: var(--font-head); font-size: 1.6rem; margin: 0 0 8px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .sec-sub { color: var(--text-dim); margin: 0 0 22px; font-size: 0.95rem; }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: var(--cyan-border); }
+    .card h3 { font-family: var(--font-head); margin: 0 0 6px; font-size: 1.08rem; color: var(--text); }
+    .card p { margin: 0; color: var(--text-dim); font-size: 0.9rem; }
+
+    /* Cast Filter & Character Cards */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pill {
+      background: var(--card); color: var(--text-dim); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 99px; font-size: 0.85rem; font-weight: 500;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .pill:hover { border-color: var(--cyan-border); color: var(--text); }
+    .pill.active { background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan); }
+    .char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .char-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .char-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .char-name { font-family: var(--font-head); font-weight: 700; font-size: 1.02rem; }
+    .char-code { color: var(--cyan); font-size: 0.82rem; font-weight: 600; }
+    .tag {
+      font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+      white-space: nowrap;
+    }
+    .tag-m { background: rgba(56, 189, 248, 0.15); color: #7DD3FC; }
+    .tag-f { background: rgba(244, 63, 94, 0.15); color: #FDA4AF; }
+    .char-meta { font-size: 0.8rem; color: var(--amber); }
+    .char-row { font-size: 0.86rem; color: var(--text-dim); }
+    .char-row strong { color: var(--text); }
+    .char-cost {
+      font-size: 0.83rem; color: #FCD34D; background: rgba(245, 158, 11, 0.08);
+      border-left: 3px solid var(--amber); padding: 6px 9px; border-radius: 6px;
+    }
+
+    /* Form & Profile Builder */
+    .builder-wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; }
+    @media (max-width: 880px) { .builder-wrap { grid-template-columns: 1fr; } }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 0.82rem; font-weight: 600; color: var(--text-dim); }
+    input, select, textarea {
+      width: 100%; background: var(--input); color: var(--text);
+      border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px;
+      font-family: inherit; font-size: 0.9rem; outline: none; transition: border-color 0.18s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    /* Buttons & Code Blocks */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 0.88rem;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.18s ease;
+    }
+    .btn-primary { background: linear-gradient(135deg, #0284C7, #38BDF8); color: #04101C; }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-amber { background: linear-gradient(135deg, #D97706, #F59E0B); color: #1A0E02; }
+    .btn-amber:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-ghost { background: var(--card); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--cyan-border); color: var(--cyan); }
+
+    pre.codebox {
+      background: var(--code); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.82rem;
+      line-height: 1.55; color: #D5E5FF; white-space: pre-wrap; word-break: break-word;
+      max-height: 440px; overflow-y: auto; margin: 0;
+    }
+
+    /* Opener Tabs */
+    .opener-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .opener-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+
+    /* Command Chips */
+    .cmd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+    .cmd-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; display: flex; flex-direction: column; gap: 4px; cursor: pointer;
+      transition: border-color 0.18s;
+    }
+    .cmd-item:hover { border-color: var(--cyan); }
+    .cmd-item code { color: var(--cyan); font-family: var(--font-mono); font-weight: 700; font-size: 0.9rem; }
+    .cmd-item span { font-size: 0.82rem; color: var(--text-dim); }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; z-index: 100;
+      background: #0F172A; color: var(--text); border: 1px solid var(--cyan);
+      padding: 11px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.65); opacity: 0; transform: translateY(10px);
+      pointer-events: none; transition: all 0.22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer { padding: 28px 0 42px; color: var(--muted); font-size: 0.84rem; text-align: center; }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand"><span class="brand-dot"></span>HELIOS-9 // OPEN-WORLD RP</div>
+    <nav class="nav">
+      <a href="#world">Thế Giới</a>
+      <a href="#cast">16 Nhân Vật</a>
+      <a href="#profile">Lập Hồ Sơ XML</a>
+      <a href="#openers">5 Mở Màn</a>
+      <a href="#commands">Lệnh Markdown</a>
+      <a href="#chuyensinh">Chuyển Sinh</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">Superhero · Action · Adventure · Sci-Fi · Comedy-Drama</div>
+    <h1><span>HELIOS-9</span> — Siêu Đô Thị Dị Năng</h1>
+    <p class="lead">
+      Cổng điều khiển cá nhân 100% chạy offline để lập hồ sơ XML <code>&lt;user_profile&gt;</code>, tra cứu 5 quận &amp; dàn 16 nhân vật cố định (8 Nam – 8 Nữ), chọn 1 trong 5 cảnh mở màn và sao chép nhanh bộ lệnh <strong>Chuyển Sinh</strong>.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">Mặc định: <strong>/nsfw vừa</strong> (Đa tuyến mở BG/BL/GL)</span>
+      <span class="badge">Định dạng chat AI: <strong>100% Markdown thuần (&gt;) &amp; ~~~text</strong></span>
+      <span class="badge">Thông số nhẹ: <strong>Hạng · Uy tín · Truy nã · Năng lượng</strong></span>
+      <span class="badge">Quy tắc XML: <strong>Luôn xuất &lt;user_profile&gt;</strong></span>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#profile">Lập Hồ Sơ XML Ngay</a>
+      <a class="btn btn-amber" href="#chuyensinh">Lấy Lệnh Chuyển Sinh</a>
+      <a class="btn btn-ghost" href="#cast">Xem Dàn 16 Nhân Vật</a>
+    </div>
+  </div>
+
+  <!-- WORLD -->
+  <section id="world">
+    <h2>1. Năm Quận Phân Tầng &amp; Luật Sức Mạnh</h2>
+    <p class="sec-sub">Xây dựng quanh <strong>Lõi Cộng Hưởng Aether</strong> (40 năm sau Sự Kiện Vết Nứt). Mọi Dị Năng (Nova) và Công Nghệ (Core-Tech) đều có <strong>Tác Dụng Phụ bắt buộc</strong> khi Năng Lượng dưới 25% hoặc Quá Tải.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. Đỉnh Quang (Zenith Spire)</h3>
+        <p>Tháp kính lơ lửng, trụ sở Hiệp hội Anh hùng <strong>Aegis-Net</strong>, lab tập đoàn, đường bay không trung và màn PR hào nhoáng che giấu đấu đá ngầm.</p>
+      </div>
+      <div class="card">
+        <h3>2. Đại Lộ Neon (Pulse District)</h3>
+        <p>Trái tim náo nhiệt nhất thành phố: phố ẩm thực, tàu điện trên cao, Đồn Cảnh Sát, tòa soạn <em>Tia Chớp Đêm</em> và 70% các trận đánh... vỡ đường.</p>
+      </div>
+      <div class="card">
+        <h3>3. Cảng Thép Nam (Ironworks)</h3>
+        <p>Bãi container, xưởng độ giáp/mecha, chợ linh kiện bán hợp pháp và địa bàn của giới kỹ sư độc lập lẫn đua xe ngầm.</p>
+      </div>
+      <div class="card">
+        <h3>4. Phố Mưa (Rainline Quarter)</h3>
+        <p>Chung cư cũ quấn cáp neon, quán mì đêm <em>Trạm Dừng 0h</em>, tiệm cà phê <em>Tầng Trệt 24/7</em> — nơi ở thực sự của giới anh hùng hạng B/C/D lương thấp.</p>
+      </div>
+      <div class="card">
+        <h3>5. Hố Sâu (The Undercroft)</h3>
+        <p>Mê cung ngầm không ánh mặt trời bên dưới ống tản nhiệt thành phố — địa bàn nhóm phản diện <em>Vết Nứt</em>, hacker chợ đen và cộng đồng đột biến.</p>
+      </div>
+      <div class="card" style="border-color: var(--amber-border);">
+        <h3>4 Thông Số Nhẹ (~~~text)</h3>
+        <p><strong>Vị thế/Hạng</strong> (S–D / Tự do) · <strong>Uy tín</strong> (-100..+100) · <strong>Truy nã</strong> (0★–5★) · <strong>Năng lượng</strong> (0–100%, &lt;25% bật Tác dụng phụ).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAST 16 -->
+  <section id="cast">
+    <h2>2. Dàn 16 Nhân Vật Cố Định (8 Nam – 8 Nữ)</h2>
+    <p class="sec-sub">Đủ mọi tuyến vai trò từ Siêu anh hùng, Phản anh hùng, Phản diện, Cảnh sát, Thiên tài công nghệ, Hacker tới Nhà báo và Thường dân. Mở đa tuyến tự do.</p>
+    <div class="filter-bar" id="castFilters">
+      <button class="pill active" data-filter="all">Tất cả (16)</button>
+      <button class="pill" data-filter="M">Nam (8)</button>
+      <button class="pill" data-filter="F">Nữ (8)</button>
+      <button class="pill" data-filter="hero">Anh Hùng / Phản Anh Hùng</button>
+      <button class="pill" data-filter="villain">Phản Diện</button>
+      <button class="pill" data-filter="tech">Công Nghệ / Hacker</button>
+      <button class="pill" data-filter="civic">Cảnh Sát / Báo Chí / Dân Thường</button>
+    </div>
+    <div class="char-grid" id="charGrid"></div>
+  </section>
+
+  <!-- PROFILE BUILDER -->
+  <section id="profile">
+    <h2>3. Trình Lập Hồ Sơ XML <code>&lt;user_profile&gt;</code></h2>
+    <p class="sec-sub">Điền thông tin rồi bấm <strong>Sao chép Hồ Sơ XML</strong> dán vào khung chat. Độ tuổi bỏ trống sẽ tự giữ <code>để mở</code>; phần Bí mật riêng được khóa <code>ooc_only="true"</code>.</p>
+    <div class="builder-wrap">
+      <div class="card">
+        <div class="form-grid">
+          <div class="field">
+            <label for="pName">Tên nhân vật *</label>
+            <input id="pName" type="text" placeholder="vd: Minh Khôi / Linh Đan..." />
+          </div>
+          <div class="field">
+            <label for="pCode">Bí danh Anh hùng / Mật danh</label>
+            <input id="pCode" type="text" placeholder="vd: Spark, Zero-Two hoặc Chưa có" />
+          </div>
+          <div class="field">
+            <label for="pGender">Giới tính &amp; Xu hướng (BG/BL/GL)</label>
+            <input id="pGender" type="text" placeholder="vd: Nam · mở BG/BL, Nữ · mở GL/BG..." />
+          </div>
+          <div class="field">
+            <label for="pAge">Độ tuổi (bỏ trống = để mở)</label>
+            <input id="pAge" type="text" placeholder="Để trống nếu muốn để mở" />
+          </div>
+          <div class="field">
+            <label for="pPronouns">Cách xưng hô mong muốn</label>
+            <input id="pPronouns" type="text" placeholder="vd: tôi - cậu, anh - em, tự nhiên theo vai vế" />
+          </div>
+          <div class="field">
+            <label for="pOrigin">Xuất phát điểm (5 phe)</label>
+            <select id="pOrigin">
+              <option value="Tân binh Hiệp hội Aegis-Net">1. Tân binh Hiệp hội Aegis-Net (Hạng C)</option>
+              <option value="Phản anh hùng tự do">2. Phản anh hùng tự do (Phố Mưa)</option>
+              <option value="Kỹ sư - Đặc vụ công nghệ">3. Kỹ sư - Đặc vụ công nghệ (Cảng Thép Nam)</option>
+              <option value="Phản diện hoàn lương">4. Phản diện hoàn lương (Hố Sâu → Phố Mưa)</option>
+              <option value="Thường dân bất đắc dĩ">5. Thường dân bất đắc dĩ (Phố Mưa)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="pPower">Năng lực (Nova) / Công nghệ (Core-Tech) / Lai tạo</label>
+            <textarea id="pPower" placeholder="vd: [Lai Tạo] Điều khiển sóng âm kết hợp găng tay khuếch đại Core-Tech, bật nhảy và đẩy lùi đạn tầm trung."></textarea>
+          </div>
+          <div class="field full">
+            <label for="pDrawback">Giới hạn &amp; Tác dụng phụ bắt buộc (Cost khi &lt;25% năng lượng)</label>
+            <textarea id="pDrawback" placeholder="vd: Quá tải làm mất giọng tạm thời 15 phút và ù tai nhẹ, nói chuyện chỉ còn thì thầm hoặc phải ra dấu tay."></textarea>
+          </div>
+          <div class="field full">
+            <label for="pAppear">Ngoại hình &amp; Trang phục / Giáp</label>
+            <input id="pAppear" type="text" placeholder="vd: Áo khoác chống sốc màu xanh đậm, tai nghe cổ, dáng cao nhanh nhẹn..." />
+          </div>
+          <div class="field full">
+            <label for="pPers">Tính cách &amp; Gu tương tác</label>
+            <input id="pPers" type="text" placeholder="vd: Lầy lội thích cà khịa nhưng sống tình nghĩa, dễ mềm lòng trước người chịu thiệt..." />
+          </div>
+          <div class="field full">
+            <label for="pSecret">Bí mật riêng (ooc_only="true" — 16 NPC tuyệt đối chưa biết)</label>
+            <textarea id="pSecret" placeholder="vd: Thực ra đang giữ một mảnh dữ liệu mã hóa về Sự Kiện Vết Nứt 40 năm trước..."></textarea>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnCopyXml">Sao chép Hồ Sơ XML</button>
+          <button class="btn btn-amber" id="btnCopyXmlOpener">Sao chép XML + Mở Màn tương ứng</button>
+          <button class="btn btn-ghost" id="btnSampleFill">Điền mẫu test nhanh</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Xem trước khối XML <code>&lt;user_profile&gt;</code></h3>
+        <p style="margin-bottom: 12px;">Khối này sẽ tự động cập nhật khi bạn gõ. Khi gửi cho AI, AI sẽ luôn xuất lại khối XML chuẩn này.</p>
+        <pre class="codebox" id="xmlPreview"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 OPENERS -->
+  <section id="openers">
+    <h2>4. Năm Cảnh Mở Màn Theo Xuất Phát Điểm</h2>
+    <p class="sec-sub">Chọn cảnh phù hợp với phe của bạn rồi sao chép gửi kèm hồ sơ XML (hoặc để AI tự mở Turn 1).</p>
+    <div class="opener-tabs" id="openerTabs"></div>
+    <div class="opener-box">
+      <pre class="codebox" id="openerText"></pre>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btnCopyOpener">Sao chép Cảnh Mở Màn này</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMANDS -->
+  <section id="commands">
+    <h2>5. Lệnh Tiện Ích Nhanh (100% Markdown Thuần)</h2>
+    <p class="sec-sub">Bấm vào từng ô để sao chép nhanh lệnh dán vào khung chat AI. Hệ thống dùng <code>&gt;</code> cho thông báo và <code>~~~text</code> cho mọi bảng tra cứu (0% HTML).</p>
+    <div class="cmd-grid" id="cmdGrid"></div>
+    <div class="card" style="margin-top: 16px;">
+      <h3>Nạp System Prompt vào AI Studio</h3>
+      <p>Mở file <code>ai-studio-all-in-one-en.md</code> nằm cùng thư mục với trang web này và dán toàn bộ vào mục <strong>System Instructions</strong> của AI Studio trước khi gửi Hồ Sơ XML.</p>
+    </div>
+  </section>
+
+  <!-- CHUYEN SINH -->
+  <section id="chuyensinh">
+    <h2>6. Bộ Lệnh Chuyển Sinh (Sang Phòng Chat Mới Không Mất Mạch)</h2>
+    <p class="sec-sub">Giữ trọn 100% khối XML <code>&lt;user_profile&gt;</code>, 4 thông số nhẹ, trạng thái dàn 16 nhân vật, 5 quận Helios-9, Tường lửa nhận thức IC/OOC và đúng khung hình đang dừng.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>PHẦN 1 — Dán cuối phòng chat CŨ (Xuất Hồ Sơ)</h3>
+        <p style="margin-bottom: 10px;">Bấm sao chép rồi dán vào cuối phòng chat đang chơi để AI xuất <strong>XML &lt;user_profile&gt; + 10 mục</strong>.</p>
+        <pre class="codebox" id="csPart1"></pre>
+        <div class="btn-row">
+          <button class="btn btn-amber" id="btnCopyCs1">Sao chép Chuyển Sinh Phần 1</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>PHẦN 2 — Dán đầu phòng chat MỚI (Nạp &amp; Chơi Tiếp)</h3>
+        <p style="margin-bottom: 10px;">Mở phòng chat mới đã nạp System Prompt, dán Phần 2 và chèn kết quả Phần 1 vào giữa.</p>
+        <pre class="codebox" id="csPart2"></pre>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnCopyCs2">Sao chép Chuyển Sinh Phần 2</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  HELIOS-9 Open-World Roleplay Companion · Offline Single-File Portal · 16 Fixed Characters (8M – 8F) · Pure Markdown &amp; XML Profile Lock
+</footer>
+
+<div class="toast" id="toast">Đã sao chép vào khay nhớ tạm!</div>
+
+<script>
+const CAST = [
+  { name: "Lục Kính Hiên", code: "SOLARIS", g: "M", age: 28, cat: "hero", role: "Siêu Anh Hùng Hạng S · Aegis-Net", dist: "Đỉnh Quang", power: "Quang Năng Mặt Trời (Nova)", cost: "Hết pin lúc đêm/mưa gây tụt đường huyết ngủ gục; ngại là da phát sáng như đèn ngủ.", desc: "Anh hùng quốc dân hoàn hảo trên sóng truyền hình × đời thực hay quên ví, sợ mèo và mệt mỏi vì áp lực PR." },
+  { name: "Dante Reyes", code: "STATIC", g: "M", age: 26, cat: "hero", role: "Phản Anh Hùng Tự Do", dist: "Phố Mưa", power: "Xung Điện & Chớp Dây Dẫn (Nova)", cost: "Quá tải làm chập cháy mọi đồ điện tử bán kính 5m (hỏng cả Wi-Fi/lò vi sóng khu trọ) và dựng tóc ngược.", desc: "Cà khịa, thực dụng vì tiền thuê nhà × âm thầm bảo vệ trẻ em Hố Sâu và mang mặc cảm mất đồng đội." },
+  { name: "Kuroda Ren", code: "PHANTOM-0", g: "M", age: 30, cat: "villain", role: "Siêu Phản Diện · Thủ Lĩnh Vết Nứt", dist: "Hố Sâu", power: "Bẻ Cong Trọng Lực + Áo Choàng Quang Học (Hybrid)", cost: "Quá ngưỡng gây đảo chiều tiền đình, chóng mặt và đau nửa đầu dữ dội.", desc: "Quý ông kịch tính thích cà khịa triết lý mid-fight × truy tìm kẻ đứng sau vụ che giấu Riftfall." },
+  { name: "Trần Hải Đăng", code: "THANH TRA", g: "M", age: 32, cat: "civic", role: "Thanh Tra Cảnh Sát Đặc Nhiệm", dist: "Đại Lộ Neon", power: "Súng Lưới EMP & Giáp Phản Lực Nhẹ (Core-Tech)", cost: "Giáp hay kẹt khớp khi trời ẩm; lương liên tục bị trừ vì hóa đơn đền đường siêu anh hùng phá.", desc: "Mặt lạnh, khô khan hay càm ràm biên bản × cực kỳ đáng tin cậy và không bao giờ bỏ rơi dân thường." },
+  { name: "Leo Vance", code: "GIZMO", g: "M", age: 24, cat: "tech", role: "Thiên Tài Công Nghệ Tự Do", dist: "Cảng Thép Nam", power: "Đàn Micro-Drone & Tay Cơ Khí (Core-Tech)", cost: "Nghiện espresso, phấn khích nói nhanh như bắn rap; drone tự ý 'độ' lại đồ gia dụng của khách.", desc: "Lầy lội hay làm nổ xưởng thử nghiệm × dị ứng việc phát minh của mình bị tập đoàn quân sự hóa." },
+  { name: "Soren Lindqvist", code: "GLITCH", g: "M", age: 25, cat: "tech", role: "Hacker Bóng Ma", dist: "Hố Sâu", power: "Cảm Ứng Dữ Liệu Thần Kinh (Nova)", cost: "Quá tải thông tin bị 'loạn ngôn' — vô tình nói to suy nghĩ trong đầu hoặc hát nhạc quảng cáo spam.", desc: "Khó gần, thích hack biển quảng cáo Đỉnh Quang troll Aegis-Net × từng bị khai thác làm vũ khí tình báo." },
+  { name: "Minh Quân", code: "TRẠM DỪNG 0H", g: "M", age: 29, cat: "civic", role: "Thường Dân · Chủ Quán Mì Đêm", dist: "Phố Mưa", power: "Thường Dân + Sơ Cứu Chiến Trường", cost: "Bệnh nghề nghiệp: anh hùng hay phản diện chảy máu vào quán đều phải cất vũ khí ăn hết tô mì mới được đánh tiếp.", desc: "Ấm áp, mỏ hỗn dịu dàng, giữ vùng trung lập bất khả xâm phạm nổi tiếng nhất Phố Mưa." },
+  { name: "Marcus Cole", code: "AEGIS-IRON", g: "M", age: 34, cat: "hero", role: "Siêu Anh Hùng Hạng A · Aegis-Net", dist: "Đỉnh Quang", power: "Hóa Kim Loại Siêu Bền (Nova)", cost: "Nặng ~400kg khi bật giáp — làm nứt cầu thang, không đi thang máy thường được và bị nam châm hút dính.", desc: "Cục súc đáng yêu, luôn đứng mũi chịu đòn che cho đàn em × bí mật rất mê làm bánh ngọt." },
+  { name: "Vũ Hạ Vy", code: "VALKYRIE", g: "F", age: 27, cat: "hero", role: "Siêu Anh Hùng Hạng S · Đội Phó Aegis-Net", dist: "Đỉnh Quang", power: "Cánh Quang-Nhiệt & Kiếm Plasma (Hybrid)", cost: "Quá nhiệt làm vai bốc khói trắng và dễ tụt sức/cáu kỉnh khi dính đòn băng lạnh.", desc: "Kỷ luật thép, hay mắng tân binh × âm thầm gánh hậu quả truyền thông và áp lực hội đồng cho cả đội." },
+  { name: "Selene Moreau", code: "VELVET VENOM", g: "F", age: 29, cat: "villain", role: "Siêu Phản Diện · Đạo Chích Ảo Ảnh", dist: "Hố Sâu", power: "Sương Ảo Ảnh & Pheromone Cảm Xúc (Nova)", cost: "Lạm dụng bị mất vị giác tạm thời và hắt xì làm vỡ tan màn ảo ảnh ngay giữa lúc tẩu thoát.", desc: "Quyến rũ, ranh mãnh, chuyên nhắm két sắt tài phiệt bẩn × dùng chiến lợi phẩm nuôi phòng khám ngầm." },
+  { name: "Kira Sato", code: "OVERDRIVE", g: "F", age: 23, cat: "hero", role: "Siêu Anh Hùng Hạng B · Tân Binh Tốc Độ", dist: "Đại Lộ Neon", power: "Siêu Tốc Độ Ngắn Hạn (Nova)", cost: "Phanh quán tính kém (hay trượt đâm biển quảng cáo) và đốt calo cực nhanh (chạy 30s ăn 3 hộp cơm).", desc: "Tăng động tấu hài, tràn đầy năng lượng × sâu bên trong luôn sợ mình không đủ giỏi làm anh hùng." },
+  { name: "Lâm Khả Hân", code: "TIA CHỚP ĐÊM", g: "F", age: 26, cat: "civic", role: "Nhà Báo Điều Tra Độc Lập", dist: "Đại Lộ Neon", power: "Kính Áp Tròng Ghi Hình & Phân Tích Nói Dối (Core-Tech)", cost: "Kính hết pin nhanh và nóng làm cay mắt; hay lao vào tâm vụ nổ liều hơn cả siêu anh hùng.", desc: "Nhạy bén, cứng đầu, hay dí micro hỏi xoáy × viết bài cực công tâm chống truyền thông bôi nhọ." },
+  { name: "Dr. Elena Kowalski", code: "NEXUS", g: "F", age: 31, cat: "tech", role: "Thiên Tài Công Nghệ · Giám Đốc Lab", dist: "Đỉnh Quang", power: "Khung Thần Kinh Từ Trường (Core-Tech)", cost: "Quá tải từ trường biến thành cục nam châm sống — chìa khóa, kẹp tóc, muỗng nĩa bay dính kín áo blouse.", desc: "Lạnh lùng, sắc sảo, ghét quan liêu × âm thầm chế thuốc ổn định tác dụng phụ dị năng cho người nghèo." },
+  { name: "Nyx", code: "CIPHER", g: "F", age: 24, cat: "tech", role: "Hacker & Môi Giới Tin Chợ Đen", dist: "Hố Sâu", power: "Mắt Quang Học + Virus Nano Phá Khóa (Core-Tech)", cost: "Quá công suất gây ù tai, mất màu thị giác 10 phút và cực kỳ ghét ánh nắng gắt.", desc: "Lém lỉnh, sòng phẳng từng đồng thông tin × đã nhận ai là đồng bọn thì trung thành tuyệt đối." },
+  { name: "Phương Linh", code: "TRUNG ÚY", g: "F", age: 28, cat: "civic", role: "Trung Úy Cảnh Sát Bắn Tỉa Đặc Nhiệm", dist: "Đại Lộ Neon", power: "Súng Bắn Tỉa Đạn Vô Hiệu Hóa Dị Năng (Core-Tech)", cost: "Đạn đặc chủng cực đắt (bắn trượt 1 viên viết tường trình 5 trang); bị say xe nặng nếu bị hero cõng bay.", desc: "Điềm tĩnh, chuẩn xác, ăn ý tuyệt đối với Hải Đăng × ngoài giờ trực thích sưu tầm gấu bông." },
+  { name: "Mina Park", code: "TẦNG TRỆT 24/7", g: "F", age: 25, cat: "civic", role: "Thường Dân · Chủ Tiệm Cà Phê & Sửa Đồ Hero", dist: "Phố Mưa", power: "Thường Dân + Trực Giác Nhận Diện Danh Tính Ẩn", cost: "Đoán danh tính ẩn chuẩn quá nên thỉnh thoảng lỡ miệng nhắc khéo làm hero giật mình — nhưng kín tiếng tuyệt đối.", desc: "Đời thường, ấm áp, chủ nhân góc trú ẩn bình yên và nguồn tin đồn vỉa hè chuẩn nhất Helios-9." }
+];
+
+const OPENERS = [
+  {
+    origin: "Tân binh Hiệp hội Aegis-Net",
+    title: "1. Tân Binh Aegis-Net (Đại Lộ Neon)",
+    text: `(Mở màn 1 — Tân binh Hiệp hội Aegis-Net tại Quảng Trường Hologram, Đại Lộ Neon)\nNgày đầu tiên nhận thẻ Tân Binh Hạng C của Aegis-Net, hệ thống tai nghe đã réo inh ỏi vì Kuroda Ren (Phantom-0) bẻ cong trọng lực nhấc bổng một chiếc xe bọc thép giữa ngã tư giờ tan tầm. Vũ Hạ Vy (Valkyrie) vừa hạ cánh với đôi cánh bốc hơi nóng giữa mưa phùn, liếc bạn ra lệnh chọn nhanh hướng xử lý trong khi Solaris đang tụt pin vì mưa, Kira sắp trượt phanh đâm vào xe bánh mì, Lâm Khả Hân đang giơ micro chạy sát rào chắn, còn Thanh tra Hải Đăng thì rút súng lưới EMP lẩm bẩm chửi ngân sách quận.\n\nBắt đầu`
+  },
+  {
+    origin: "Phản anh hùng tự do",
+    title: "2. Phản Anh Hùng Tự Do (Phố Mưa)",
+    text: `(Mở màn 2 — Phản anh hùng tự do tại Quán Mì Đêm "Trạm Dừng 0h", Phố Mưa)\n23:40 trời mưa rả rích. Minh Quân vừa đặt tô mì nóng trước mặt Dante Reyes (Static) — kẻ tóc dựng đứng vì mới làm chập cháy cây ATM cách đó ba dãy phố — và nhắc khéo vết xước mới trên tay bạn. Đúng lúc ấy, Nyx (Cipher) lách qua màn mưa bước vào, ném con chip mã hóa lên bàn báo kèo ở Cảng Thép Nam trong 20 phút tới, nhưng cảnh báo Velvet Venom cũng vừa đánh hơi thấy mùi.\n\nBắt đầu`
+  },
+  {
+    origin: "Kỹ sư - Đặc vụ công nghệ",
+    title: "3. Kỹ Sư – Đặc Vụ (Cảng Thép Nam)",
+    text: `(Mở màn 3 — Kỹ sư / Đặc vụ tại Xưởng Container số 14, Cảng Thép Nam)\n21:15, một con micro-drone của Leo Vance (Gizmo) vừa tự ý độ ấm đun nước thành pháo nhiệt mini làm bốc khói tím góc xưởng. Cửa cuốn sắt bật mở: Dr. Elena Kowalski (Nexus) bước vào với áo blouse dính lủng lẳng hai chiếc chìa khóa do quá tải từ trường, đi cùng Trung úy Phương Linh mang vali hợp kim chứa lõi Aether rò rỉ đang đếm ngược trước nửa đêm.\n\nBắt đầu`
+  },
+  {
+    origin: "Phản diện hoàn lương",
+    title: "4. Phản Diện Hoàn Lương (Hố Sâu)",
+    text: `(Mở màn 4 — Phản diện hoàn lương tại Trạm Bảo Trì Giáp Hố Sâu)\n01:05, tuần đầu ký hồ sơ hoàn lương tạm thời. Kuroda Ren (Phantom-0) và Selene Moreau (Velvet Venom) chặn lối ngay hành lang tầng ngầm, trêu ghẹo rằng trên mặt đất Thanh tra Hải Đăng và Valkyrie vừa nhận tin báo nặc danh tố bạn đánh cắp kho dữ liệu tối nay. Điện thoại bạn rung lên tin nhắn từ GLITCH: "Cửa thoát hiểm số 3 còn mở 90 giây. Lên tự minh oan hay xuống Hố Sâu với tôi — chọn đi."\n\nBắt đầu`
+  },
+  {
+    origin: "Thường dân bất đắc dĩ",
+    title: "5. Thường Dân Bất Đắc Dĩ (Phố Mưa)",
+    text: `(Mở màn 5 — Thường dân bất đắc dĩ tại Tiệm Cà Phê "Tầng Trệt 24/7", Phố Mưa)\n19:50, bạn chỉ ghé tiệm của Mina Park mua ly cà phê tối thì Kira Sato (Overdrive) phanh trượt lăn thẳng vào đống thùng xốp trước cửa, theo sau là Marcus Cole (Aegis-Iron) nặng 400kg bước tới làm nứt hai viên gạch thềm. Một hộp tinh thể Aether từ vụ rượt đuổi văng qua cửa sổ rơi ngay trước mũi giày bạn, lóe sáng xanh lơ đánh thức năng lực/thiết bị trên người bạn trước ánh mắt tròn xoe của cả ba.\n\nBắt đầu`
+  }
+];
+
+const COMMANDS = [
+  ["/status", "Xem 4 thông số nhẹ, năng lượng & nguy cơ quá tải"],
+  ["/map", "Xem bản đồ 5 quận Helios-9 & tin nóng từng khu"],
+  ["/dossier", "Xem hồ sơ IC các nhân vật đã gặp trong dàn 16 char"],
+  ["/factions", "Xem tình hình 5 phe phái & tiêu đề báo chí"],
+  ["/recap", "Tóm tắt mạch truyện & nhiệm vụ đang mở (~~~text)"],
+  ["/profile", "Yêu cầu AI xuất lại khối XML <user_profile> mới nhất"],
+  ["/nsfw vừa", "Chế độ mặc định — căng thẳng gợi cảm, đa tuyến mở"],
+  ["/nsfw đậm", "Nâng lên mức thân mật sâu thời gian thực (18+ đồng thuận)"],
+  ["/nsfw nhẹ", "Chuyển sang lãng mạn nhẹ nhàng"],
+  ["/nsfw tắt", "Tắt hoàn toàn cảnh thân mật ngay lập tức"],
+  ["/mood hài", "Tăng nhịp tấu hài duyên & đối thoại cà khịa"],
+  ["/mood hành-động", "Đẩy mạnh nhịp chiến đấu Sci-Fi & phiêu lưu"],
+  ["/mood chính-kịch", "Hạ tông sâu lắng, khai thác tâm lý & quá khứ"],
+  ["/length 2", "Độ dài chuẩn 800–1.250 chữ (đổi 1 hoặc 3 tùy ý)"],
+  ["/noi", "Nối tiếp mượt ngay từ chữ bị cắt ngang"],
+  ["/tua ", "Tua thời gian hoặc di chuyển sang quận khác"]
+];
+
+const CS_PART_1 = `(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TOÀN BỘ HỒ SƠ HELIOS-9 ĐỂ CHUYỂN PHÒNG CHAT MỚI)
+
+Hãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.
+- KHÔNG đẩy cốt truyện thêm, KHÔNG viết tiếp cảnh hay lời thoại mới.
+- BẮT BUỘC XUẤT ĐÚNG 1 KHỐI \`\`\`xml <user_profile> CẬP NHẬT MỚI NHẤT Ở ĐẦU CÂU TRẢ LỜI (giữ nguyên <age>để mở</age> nếu tôi chưa từng khai báo số tuổi).
+- Toàn bộ 10 mục bên dưới chỉ dùng văn bản thuần, đề mục và gạch đầu dòng rõ ràng (0% thẻ HTML) để tôi dễ rà soát, chỉnh sửa trước khi mang sang phòng mới.
+- TUYỆT ĐỐI KHÔNG tóm tắt qua loa, KHÔNG làm mất chất Hài kịch – Chính kịch hay tác dụng phụ năng lực của các nhân vật, KHÔNG tự bịa chi tiết chưa xảy ra. Nếu chi tiết nào không nhớ chắc chắn, ghi thẳng là [Chưa rõ - cần người chơi bổ sung].
+
+Hãy xuất khối \`\`\`xml <user_profile> trước, sau đó viết đầy đủ, sắc nét theo đúng 10 MỤC dưới đây:
+
+====================================================================
+I. THÔNG SỐ NHẸ, TRANG BỊ & TÌNH TRẠNG HIỆN TẠI CỦA TÔI (USER)
+====================================================================
+- Vị thế / Hạng hiện tại:
+- Uy tín Công chúng (-100 đến +100):
+- Mức Truy Nã / Áp Lực (0★ đến 5★):
+- Năng Lượng / Ổn Định (0% đến 100%) & Trạng thái Tác Dụng Phụ đang kích hoạt (nếu có):
+- Trang phục/giáp hiện tại, vũ khí/thiết bị Core-Tech mang theo & chấn thương (nếu có):
+
+====================================================================
+II. TRẠNG THÁI & QUAN HỆ VỚI DÀN 16 NHÂN VẬT CỐ ĐỊNH (ĐÃ GẶP HOẶC LIÊN QUAN IC)
+====================================================================
+- Nhóm Nam (Solaris / Static / Phantom-0 / Trần Hải Đăng / Gizmo / Glitch / Minh Quân / Aegis-Iron):
+- Nhóm Nữ (Valkyrie / Velvet Venom / Overdrive / Lâm Khả Hân / Dr. Nexus / Cipher / Phương Linh / Mina Park):
+
+====================================================================
+III. CÁC NHÂN VẬT PHỤ PHÁT SINH (NẾU CÓ)
+====================================================================
+- Tên, phe phái/quận và vai trò gần nhất:
+
+====================================================================
+IV. TRẠNG THÁI THẾ GIỚI HELIOS-9 & 5 QUẬN
+====================================================================
+- Tình hình nổi bật tại: Đỉnh Quang, Đại Lộ Neon, Cảng Thép Nam, Phố Mưa, Hố Sâu.
+- Trạng thái các phe phái & tiêu đề tin nóng gần nhất:
+
+====================================================================
+V. BIÊN NIÊN SỬ SỰ KIỆN & NHIỆM VỤ ĐANG MỞ
+====================================================================
+- Tóm tắt ngắn gọn theo trình tự thời gian các biến cố chính và danh sách nhiệm vụ/nút thắt còn treo:
+
+====================================================================
+VI. TƯỜNG LỬA NHẬN THỨC (AI BIẾT GÌ — AI CHƯA BIẾT GÌ)
+====================================================================
+1. ĐIỀU CÁC NPC ĐÃ BIẾT VỀ TÔI (chỉ dựa trên bằng chứng IC):
+2. ĐIỀU TOÀN BỘ NPC TUYỆT ĐỐI CHƯA BIẾT (<secrets ooc_only="true">, kế hoạch ngầm, suy nghĩ chưa nói):
+3. ĐIỀU TÔI CHƯA BIẾT VỀ CÁC NPC / ÂM MƯU THÀNH PHỐ (giữ kín không spoiler):
+
+====================================================================
+VII. LỊCH SỬ TƯƠNG TÁC LÃNG MẠN / THÂN MẬT ĐA TUYẾN (NẾU CÓ)
+====================================================================
+- Ghi rõ từng nhân vật có phát sinh rung động, thả thính hoặc tương tác thân mật & thay đổi thái độ sau đó (nếu chưa có ghi [Chưa phát sinh]):
+
+====================================================================
+VIII. VẬT PHẨM, MANH MỐI & HÓA ĐƠN / TÀI SẢN QUAN TRỌNG
+====================================================================
+- Chip dữ liệu, lõi năng lượng, đồ đang mượn/sửa, hóa đơn đền bù phá đường, manh mối Sự Kiện Vết Nứt:
+
+====================================================================
+IX. TÁC DỤNG PHỤ & HẬU QUẢ ĐANG KÉO DÀI
+====================================================================
+- Hậu quả trận đánh hoặc tác dụng phụ năng lực chưa hồi phục:
+
+====================================================================
+X. KHUNG HÌNH ĐÓNG BĂNG & CÀI ĐẶT HIỆN TẠI
+====================================================================
+- Mốc thời gian (Thứ/Ngày, giờ, thời tiết), Quận & địa điểm cụ thể, những ai đang có mặt trong tầm nghe/nhìn.
+- Vị trí đứng/ngồi, khoảng cách và hành động cuối cùng của từng người ngay lúc dừng.
+- Trích nguyên văn 2–4 câu hành động/lời thoại CUỐI CÙNG ngay trước lúc dừng.
+- Cài đặt đang bật: /nsfw (vừa / đậm / nhẹ / tắt), /mood, /length (1/2/3).
+- Lưu ý riêng về gu chơi, xưng hô hoặc văn phong tôi từng dặn cần giữ nguyên.`;
+
+const CS_PART_2 = `(OOC: NẠP HỒ SƠ CHUYỂN SINH — TIẾP TỤC CHIẾN DỊCH HELIOS-9 TỪ PHÒNG CHAT CŨ)
+
+Dưới đây là khối XML <user_profile> và toàn bộ HỒ SƠ CHUYỂN SINH 10 mục từ phòng trò chuyện trước. Hãy thực hiện đúng 6 yêu cầu sau:
+1. Ghi nhận toàn bộ dữ liệu bên dưới là sự thật cố định tuyệt đối — khôi phục đúng 4 thông số nhẹ (Vị thế/Hạng, Uy tín, Truy nã, Năng lượng), trạng thái dàn 16 nhân vật, 5 quận Helios-9 và tuyệt đối không tự gán con số tuổi cho tôi nếu hồ sơ để mở.
+2. XUẤT LẠI đúng 1 khối \`\`\`xml <user_profile> chuẩn hóa ở đầu câu trả lời, kèm 1 dòng thông báo bằng Khung Điểm Nhấn Markdown thuần (>).
+3. Giữ chặt Tường lửa nhận thức (Mục VI): không để bất kỳ NPC nào tự biết bí mật tôi chưa nói hoặc sự kiện ở quận khác khi chưa có nguồn IC hợp lệ.
+4. Giữ nguyên luật Dị Năng × Công Nghệ & Tác Dụng Phụ (< 25% năng lượng hoặc Quá tải là kích hoạt) cùng nhịp Hài kịch – Chính kịch (phiêu lưu lầy lội – cảm xúc sâu) và cơ chế /nsfw đa tuyến mở (18+ đồng thuận, không viết hộ phản ứng cơ thể tôi).
+5. Giữ đúng quy tắc hiển thị 100% Markdown thuần: Khối thông báo chỉ dùng >, mọi lệnh tiện ích (/status, /map, /dossier, /factions, /recap) chỉ dùng ~~~text/bảng Markdown (0% HTML), cuối mỗi lượt có Nhật Ký Helios-9 (<details> kèm ~~~text), không nhại hành động tôi vừa gõ, không viết hộ tôi và không hỏi chọn A/B cuối lượt.
+6. Nối mạch mượt 2–3 câu ngay tại KHUNG HÌNH ĐÓNG BĂNG (Mục X), rồi tiếp tục câu chuyện tự nhiên từ đúng khoảnh khắc đó.
+
+--- BẮT ĐẦU HỒ SƠ CHUYỂN SINH ---
+
+[Dán khối XML <user_profile> và toàn bộ 10 mục Hồ Sơ Chuyển Sinh từ phòng chat cũ vào đây]
+
+--- KẾT THÚC HỒ SƠ CHUYỂN SINH ---`;
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function copyText(text, label) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+  } else {
+    fallbackCopy(text, label);
+  }
+}
+
+function fallbackCopy(text, label) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+  showToast(label);
+}
+
+// Render 16 Characters
+function renderCast(filter = "all") {
+  const grid = document.getElementById("charGrid");
+  const list = CAST.filter(c => {
+    if (filter === "all") return true;
+    if (filter === "M" || filter === "F") return c.g === filter;
+    return c.cat === filter;
+  });
+  grid.innerHTML = list.map(c => `
+    <div class="char-card">
+      <div class="char-head">
+        <div>
+          <div class="char-name">${c.name} <span class="char-code">· "${c.code}"</span></div>
+          <div class="char-meta">${c.role} · ${c.dist}</div>
+        </div>
+        <span class="tag ${c.g === 'M' ? 'tag-m' : 'tag-f'}">${c.g === 'M' ? 'Nam' : 'Nữ'} · ${c.age}</span>
+      </div>
+      <div class="char-row"><strong>Sức mạnh:</strong> ${c.power}</div>
+      <div class="char-cost"><strong>Tác dụng phụ:</strong> ${c.cost}</div>
+      <div class="char-row">${c.desc}</div>
+    </div>
+  `).join("");
+}
+
+document.getElementById("castFilters").addEventListener("click", (e) => {
+  const btn = e.target.closest(".pill");
+  if (!btn) return;
+  document.querySelectorAll("#castFilters .pill").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderCast(btn.dataset.filter);
+});
+
+// XML Profile Builder
+const fields = ["pName","pCode","pGender","pAge","pPronouns","pOrigin","pPower","pDrawback","pAppear","pPers","pSecret"];
+function escXml(s) {
+  return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function buildXml() {
+  const v = id => document.getElementById(id).value.trim();
+  const age = v("pAge") || "để mở";
+  return `\`\`\`xml
+<user_profile>
+  <name>${escXml(v("pName") || "[Tên nhân vật]")}</name>
+  <codename>${escXml(v("pCode") || "Chưa có")}</codename>
+  <gender>${escXml(v("pGender") || "Tự chọn (mở BG/BL/GL)")}</gender>
+  <age>${escXml(age)}</age>
+  <pronouns>${escXml(v("pPronouns") || "Tự nhiên theo vai vế")}</pronouns>
+  <origin>${escXml(v("pOrigin"))}</origin>
+  <appearance>${escXml(v("pAppear") || "[Ngoại hình & trang phục/giáp]")}</appearance>
+  <power_or_tech>${escXml(v("pPower") || "[Phân loại Nova/Core-Tech/Hybrid & mô tả năng lực]")}</power_or_tech>
+  <drawback>${escXml(v("pDrawback") || "[Giới hạn & Tác dụng phụ khi dưới 25% năng lượng]")}</drawback>
+  <personality>${escXml(v("pPers") || "[Tính cách & gu tương tác]")}</personality>
+  <secrets ooc_only="true">${escXml(v("pSecret") || "[Bí mật riêng — toàn bộ 16 NPC chưa biết]")}</secrets>
+</user_profile>
+\`\`\``;
+}
+function updateXmlPreview() {
+  document.getElementById("xmlPreview").textContent = buildXml();
+}
+fields.forEach(id => document.getElementById(id).addEventListener("input", updateXmlPreview));
+
+document.getElementById("btnCopyXml").addEventListener("click", () => {
+  copyText(buildXml() + "\n\nBắt đầu", "Đã sao chép Hồ Sơ XML!");
+});
+document.getElementById("btnCopyXmlOpener").addEventListener("click", () => {
+  const origin = document.getElementById("pOrigin").value;
+  const op = OPENERS.find(o => o.origin === origin) || OPENERS[0];
+  copyText(buildXml() + "\n\n" + op.text, "Đã sao chép Hồ Sơ XML + Cảnh Mở Màn!");
+});
+document.getElementById("btnSampleFill").addEventListener("click", () => {
+  document.getElementById("pName").value = "Khánh An";
+  document.getElementById("pCode").value = "ECHO";
+  document.getElementById("pGender").value = "Mở tự do (BG/BL/GL)";
+  document.getElementById("pAge").value = "";
+  document.getElementById("pPronouns").value = "tôi - cậu / tự nhiên theo vai vế";
+  document.getElementById("pOrigin").value = "Phản anh hùng tự do";
+  document.getElementById("pPower").value = "[Lai Tạo] Điều khiển sóng xung kích âm thanh kết hợp vòng cổ khuếch đại Core-Tech, bật nhảy tầm trung và làm chệch hướng đạn.";
+  document.getElementById("pDrawback").value = "Dưới 25% năng lượng hoặc quá tải sẽ bị mất giọng hoàn toàn 15 phút và ù tai, chỉ có thể ra dấu tay hoặc gõ điện thoại.";
+  document.getElementById("pAppear").value = "Áo khoác chống sốc xanh đen bạc màu, găng tay hở ngón, dáng nhanh nhẹn.";
+  document.getElementById("pPers").value = "Lầy lội hay cà khịa, mê đồ ăn đêm nhưng cực kỳ sống tình nghĩa khi đồng đội gặp nạn.";
+  document.getElementById("pSecret").value = "Đang cất giấu một đoạn ghi âm bị xóa khỏi kho lưu trữ về Sự Kiện Vết Nứt 40 năm trước.";
+  updateXmlPreview();
+  showToast("Đã điền mẫu test nhanh!");
+});
+
+// Openers
+let activeOpener = 0;
+function renderOpeners() {
+  const tabs = document.getElementById("openerTabs");
+  tabs.innerHTML = OPENERS.map((o, i) => `<button class="pill ${i === activeOpener ? 'active' : ''}" data-idx="${i}">${o.title}</button>`).join("");
+  document.getElementById("openerText").textContent = OPENERS[activeOpener].text;
+}
+document.getElementById("openerTabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".pill");
+  if (!btn) return;
+  activeOpener = Number(btn.dataset.idx);
+  renderOpeners();
+});
+document.getElementById("btnCopyOpener").addEventListener("click", () => {
+  copyText(OPENERS[activeOpener].text, "Đã sao chép Cảnh Mở Màn!");
+});
+
+// Commands
+function renderCommands() {
+  document.getElementById("cmdGrid").innerHTML = COMMANDS.map(([c, d]) => `
+    <div class="cmd-item" data-cmd="${c}">
+      <code>${c}</code>
+      <span>${d}</span>
+    </div>
+  `).join("");
+}
+document.getElementById("cmdGrid").addEventListener("click", (e) => {
+  const item = e.target.closest(".cmd-item");
+  if (!item) return;
+  copyText(item.dataset.cmd, `Đã sao chép lệnh ${item.dataset.cmd}`);
+});
+
+// Chuyen Sinh
+document.getElementById("csPart1").textContent = CS_PART_1;
+document.getElementById("csPart2").textContent = CS_PART_2;
+document.getElementById("btnCopyCs1").addEventListener("click", () => copyText(CS_PART_1, "Đã sao chép Chuyển Sinh Phần 1!"));
+document.getElementById("btnCopyCs2").addEventListener("click", () => copyText(CS_PART_2, "Đã sao chép Chuyển Sinh Phần 2!"));
+
+// Init
+renderCast("all");
+updateXmlPreview();
+renderOpeners();
+renderCommands();
+</script>
+</body>
+</html>
