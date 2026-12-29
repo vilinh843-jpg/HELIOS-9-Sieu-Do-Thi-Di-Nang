@@ -219,8 +219,7 @@
     <nav class="nav">
       <a href="#world">Thế Giới</a>
       <a href="#cast">16 Nhân Vật</a>
-      <a href="#profile">Lập Hồ Sơ XML</a>
-      <a href="#openers">5 Mở Màn</a>
+      <a href="#profile">Lập Hồ Sơ</a>
       <a href="#commands">Lệnh Markdown</a>
       <a href="#chuyensinh">Chuyển Sinh</a>
     </nav>
@@ -303,6 +302,13 @@
             <input id="pCode" type="text" placeholder="vd: Spark, Zero-Two hoặc Chưa có" />
           </div>
           <div class="field">
+            <label for="pIdentity">Trạng thái Danh Tính</label>
+            <select id="pIdentity">
+              <option value="Ẩn danh">Ẩn danh (Sống 2 cuộc đời — NPC chưa biết danh tính thật)</option>
+              <option value="Công khai">Công khai (Thành phố biết rõ danh tính của bạn)</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="pGender">Giới tính &amp; Xu hướng (BG/BL/GL)</label>
             <input id="pGender" type="text" placeholder="vd: Nam · mở BG/BL, Nữ · mở GL/BG..." />
           </div>
@@ -358,8 +364,7 @@
           </div>
         </div>
         <div class="btn-row">
-          <button class="btn btn-primary" id="btnCopyXml">Sao chép Hồ Sơ XML</button>
-          <button class="btn btn-amber" id="btnCopyXmlOpener">Sao chép XML + Mở Màn tương ứng</button>
+          <button class="btn btn-primary" id="btnCopyXml">Sao chép Hồ Sơ XML + Bắt đầu</button>
           <button class="btn btn-ghost" id="btnSampleFill">Điền mẫu test nhanh</button>
         </div>
       </div>
@@ -371,22 +376,9 @@
     </div>
   </section>
 
-  <!-- 5 OPENERS -->
-  <section id="openers">
-    <h2>4. Năm Cảnh Mở Màn Theo Xuất Phát Điểm</h2>
-    <p class="sec-sub">Chọn cảnh phù hợp với phe của bạn rồi sao chép gửi kèm hồ sơ XML (hoặc để AI tự mở Turn 1).</p>
-    <div class="opener-tabs" id="openerTabs"></div>
-    <div class="opener-box">
-      <pre class="codebox" id="openerText"></pre>
-      <div class="btn-row">
-        <button class="btn btn-primary" id="btnCopyOpener">Sao chép Cảnh Mở Màn này</button>
-      </div>
-    </div>
-  </section>
-
   <!-- COMMANDS -->
   <section id="commands">
-    <h2>5. Lệnh Tiện Ích Nhanh (100% Markdown Thuần)</h2>
+    <h2>4. Lệnh Tiện Ích Nhanh (100% Markdown Thuần)</h2>
     <p class="sec-sub">Bấm vào từng ô để sao chép nhanh lệnh dán vào khung chat AI. Hệ thống dùng <code>&gt;</code> cho thông báo và <code>~~~text</code> cho mọi bảng tra cứu (0% HTML).</p>
     <div class="cmd-grid" id="cmdGrid"></div>
     <div class="card" style="margin-top: 16px;">
@@ -397,7 +389,7 @@
 
   <!-- CHUYEN SINH -->
   <section id="chuyensinh">
-    <h2>6. Bộ Lệnh Chuyển Sinh (Sang Phòng Chat Mới Không Mất Mạch)</h2>
+    <h2>5. Bộ Lệnh Chuyển Sinh (Sang Phòng Chat Mới Không Mất Mạch)</h2>
     <p class="sec-sub">Giữ trọn 100% khối XML <code>&lt;user_profile&gt;</code>, 4 thông số nhẹ, trạng thái dàn 16 nhân vật, 5 quận Helios-9, Tường lửa nhận thức IC/OOC và đúng khung hình đang dừng.</p>
     <div class="grid-2">
       <div class="card">
@@ -444,34 +436,6 @@ const CAST = [
   { name: "Nyx Bellamy", code: "CIPHER", g: "F", age: 24, cat: "tech", role: "Hacker & Môi Giới Tin Chợ Đen", dist: "Hố Sâu", power: "Mắt Quang Học + Virus Nano Phá Khóa (Core-Tech)", cost: "Quá công suất gây ù tai, mất màu thị giác 10 phút và cực kỳ ghét ánh nắng gắt.", desc: "Lém lỉnh, sòng phẳng từng đồng thông tin × đã nhận ai là đồng bọn thì trung thành tuyệt đối." },
   { name: "Natalie Novak", code: "TRUNG ÚY", g: "F", age: 28, cat: "civic", role: "Trung Úy Cảnh Sát Bắn Tỉa Đặc Nhiệm", dist: "Đại Lộ Neon", power: "Súng Bắn Tỉa Đạn Vô Hiệu Hóa Dị Năng (Core-Tech)", cost: "Đạn đặc chủng cực đắt (bắn trượt 1 viên viết tường trình 5 trang); bị say xe nặng nếu bị hero cõng bay.", desc: "Điềm tĩnh, chuẩn xác, ăn ý tuyệt đối với Damian × ngoài giờ trực thích sưu tầm gấu bông." },
   { name: "Hannah Sullivan", code: "TẦNG TRỆT 24/7", g: "F", age: 25, cat: "civic", role: "Thường Dân · Chủ Tiệm Cà Phê & Sửa Đồ Hero", dist: "Phố Mưa", power: "Thường Dân + Trực Giác Nhận Diện Danh Tính Ẩn", cost: "Đoán danh tính ẩn chuẩn quá nên thỉnh thoảng lỡ miệng nhắc khéo làm hero giật mình — nhưng kín tiếng tuyệt đối.", desc: "Đời thường, ấm áp, chủ nhân góc trú ẩn bình yên và nguồn tin đồn vỉa hè chuẩn nhất Helios-9." }
-];
-
-const OPENERS = [
-  {
-    origin: "Tân binh Hiệp hội Aegis-Net",
-    title: "1. Tân Binh Aegis-Net (Đại Lộ Neon)",
-    text: `(Mở màn 1 — Tân binh Hiệp hội Aegis-Net tại Quảng Trường Hologram, Đại Lộ Neon)\nNgày đầu tiên nhận thẻ Tân Binh Hạng C của Aegis-Net, hệ thống tai nghe đã réo inh ỏi vì Cassian Thorne (Phantom-0) bẻ cong trọng lực nhấc bổng một chiếc xe bọc thép giữa ngã tư giờ tan tầm. Valeria Sterling (Valkyrie) vừa hạ cánh với đôi cánh bốc hơi nóng giữa mưa phùn, liếc bạn ra lệnh chọn nhanh hướng xử lý trong khi Solaris đang tụt pin vì mưa, Chloe sắp trượt phanh đâm vào xe bánh mì, Claire Bennett đang giơ micro chạy sát rào chắn, còn Thanh tra Damian thì rút súng lưới EMP lẩm bẩm chửi ngân sách quận.\n\nBắt đầu`
-  },
-  {
-    origin: "Phản anh hùng tự do",
-    title: "2. Phản Anh Hùng Tự Do (Phố Mưa)",
-    text: `(Mở màn 2 — Phản anh hùng tự do tại Quán Mì Đêm "Trạm Dừng 0h", Phố Mưa)\n23:40 trời mưa rả rích. Mateo Alvarez vừa đặt tô mì nóng trước mặt Dante Reyes (Static) — kẻ tóc dựng đứng vì mới làm chập cháy cây ATM cách đó ba dãy phố — và nhắc khéo vết xước mới trên tay bạn. Đúng lúc ấy, Nyx Bellamy (Cipher) lách qua màn mưa bước vào, ném con chip mã hóa lên bàn báo kèo ở Cảng Thép Nam trong 20 phút tới, nhưng cảnh báo Velvet Venom cũng vừa đánh hơi thấy mùi.\n\nBắt đầu`
-  },
-  {
-    origin: "Kỹ sư - Đặc vụ công nghệ",
-    title: "3. Kỹ Sư – Đặc Vụ (Cảng Thép Nam)",
-    text: `(Mở màn 3 — Kỹ sư / Đặc vụ tại Xưởng Container số 14, Cảng Thép Nam)\n21:15, một con micro-drone của Leo Vance (Gizmo) vừa tự ý độ ấm đun nước thành pháo nhiệt mini làm bốc khói tím góc xưởng. Cửa cuốn sắt bật mở: Dr. Elena Kowalski (Nexus) bước vào với áo blouse dính lủng lẳng hai chiếc chìa khóa do quá tải từ trường, đi cùng Trung úy Natalie Novak mang vali hợp kim chứa lõi Aether rò rỉ đang đếm ngược trước nửa đêm.\n\nBắt đầu`
-  },
-  {
-    origin: "Phản diện hoàn lương",
-    title: "4. Phản Diện Hoàn Lương (Hố Sâu)",
-    text: `(Mở màn 4 — Phản diện hoàn lương tại Trạm Bảo Trì Giáp Hố Sâu)\n01:05, tuần đầu ký hồ sơ hoàn lương tạm thời. Cassian Thorne (Phantom-0) và Selene Moreau (Velvet Venom) chặn lối ngay hành lang tầng ngầm, trêu ghẹo rằng trên mặt đất Thanh tra Damian và Valkyrie vừa nhận tin báo nặc danh tố bạn đánh cắp kho dữ liệu tối nay. Điện thoại bạn rung lên tin nhắn từ GLITCH: "Cửa thoát hiểm số 3 còn mở 90 giây. Lên tự minh oan hay xuống Hố Sâu với tôi — chọn đi."\n\nBắt đầu`
-  },
-  {
-    origin: "Thường dân bất đắc dĩ",
-    title: "5. Thường Dân Bất Đắc Dĩ (Phố Mưa)",
-    text: `(Mở màn 5 — Thường dân bất đắc dĩ tại Tiệm Cà Phê "Tầng Trệt 24/7", Phố Mưa)\n19:50, bạn chỉ ghé tiệm của Hannah Sullivan mua ly cà phê tối thì Chloe Ramirez (Overdrive) phanh trượt lăn thẳng vào đống thùng xốp trước cửa, theo sau là Marcus Cole (Aegis-Iron) nặng 400kg bước tới làm nứt hai viên gạch thềm. Một hộp tinh thể Aether từ vụ rượt đuổi văng qua cửa sổ rơi ngay trước mũi giày bạn, lóe sáng xanh lơ đánh thức năng lực/thiết bị trên người bạn trước ánh mắt tròn xoe của cả ba.\n\nBắt đầu`
-  }
 ];
 
 const COMMANDS = [
@@ -640,7 +604,7 @@ document.getElementById("castFilters").addEventListener("click", (e) => {
 });
 
 // XML Profile Builder
-const fields = ["pName","pCode","pGender","pAge","pPronouns","pOrigin","pPowerType","pPower","pDrawback","pAppear","pPers","pSecret"];
+const fields = ["pName","pCode","pIdentity","pGender","pAge","pPronouns","pOrigin","pPowerType","pPower","pDrawback","pAppear","pPers","pSecret"];
 function escXml(s) {
   return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
@@ -652,6 +616,7 @@ function buildXml() {
 <user_profile>
   <name>${escXml(v("pName") || "[Tên nhân vật]")}</name>
   <codename>${escXml(v("pCode") || "Chưa có")}</codename>
+  <secret_identity>${escXml(v("pIdentity"))}</secret_identity>
   <gender>${escXml(v("pGender") || "Tự chọn (mở BG/BL/GL)")}</gender>
   <age>${escXml(age)}</age>
   <pronouns>${escXml(v("pPronouns") || "Tự nhiên theo vai vế")}</pronouns>
@@ -670,12 +635,7 @@ function updateXmlPreview() {
 fields.forEach(id => document.getElementById(id).addEventListener("input", updateXmlPreview));
 
 document.getElementById("btnCopyXml").addEventListener("click", () => {
-  copyText(buildXml() + "\n\nBắt đầu", "Đã sao chép Hồ Sơ XML!");
-});
-document.getElementById("btnCopyXmlOpener").addEventListener("click", () => {
-  const origin = document.getElementById("pOrigin").value;
-  const op = OPENERS.find(o => o.origin === origin) || OPENERS[0];
-  copyText(buildXml() + "\n\n" + op.text, "Đã sao chép Hồ Sơ XML + Cảnh Mở Màn!");
+  copyText(buildXml() + "\n\nBắt đầu", "Đã sao chép Hồ Sơ XML + Bắt đầu!");
 });
 document.getElementById("btnSampleFill").addEventListener("click", () => {
   document.getElementById("pName").value = "Rowan Harper";
@@ -692,23 +652,6 @@ document.getElementById("btnSampleFill").addEventListener("click", () => {
   document.getElementById("pSecret").value = "Đang cất giấu một đoạn ghi âm bị xóa khỏi kho lưu trữ về Sự Kiện Vết Nứt 40 năm trước.";
   updateXmlPreview();
   showToast("Đã điền mẫu test nhanh!");
-});
-
-// Openers
-let activeOpener = 0;
-function renderOpeners() {
-  const tabs = document.getElementById("openerTabs");
-  tabs.innerHTML = OPENERS.map((o, i) => `<button class="pill ${i === activeOpener ? 'active' : ''}" data-idx="${i}">${o.title}</button>`).join("");
-  document.getElementById("openerText").textContent = OPENERS[activeOpener].text;
-}
-document.getElementById("openerTabs").addEventListener("click", (e) => {
-  const btn = e.target.closest(".pill");
-  if (!btn) return;
-  activeOpener = Number(btn.dataset.idx);
-  renderOpeners();
-});
-document.getElementById("btnCopyOpener").addEventListener("click", () => {
-  copyText(OPENERS[activeOpener].text, "Đã sao chép Cảnh Mở Màn!");
 });
 
 // Commands
@@ -735,7 +678,6 @@ document.getElementById("btnCopyCs2").addEventListener("click", () => copyText(C
 // Init
 renderCast("all");
 updateXmlPreview();
-renderOpeners();
 renderCommands();
 </script>
 </body>
