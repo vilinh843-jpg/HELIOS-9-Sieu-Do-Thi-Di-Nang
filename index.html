@@ -305,7 +305,7 @@
         <div class="form-grid">
           <div class="field">
             <label for="pName">Tên nhân vật *</label>
-            <input id="pName" type="text" placeholder="vd: Minh Khôi / Linh Đan..." />
+            <input id="pName" type="text" placeholder="vd: Alex Mercer / Elena Vance..." />
           </div>
           <div class="field">
             <label for="pCode">Bí danh Anh hùng / Mật danh</label>
@@ -425,49 +425,49 @@
 
 <script>
 const CAST = [
-  { name: "Lục Kính Hiên", code: "SOLARIS", g: "M", age: 28, cat: "hero", role: "Siêu Anh Hùng Hạng S · Aegis-Net", dist: "Đỉnh Quang", power: "Quang Năng Mặt Trời (Nova)", cost: "Hết pin lúc đêm/mưa gây tụt đường huyết ngủ gục; ngại là da phát sáng như đèn ngủ.", desc: "Anh hùng quốc dân hoàn hảo trên sóng truyền hình × đời thực hay quên ví, sợ mèo và mệt mỏi vì áp lực PR." },
+  { name: "Julian Mercer", code: "SOLARIS", g: "M", age: 28, cat: "hero", role: "Siêu Anh Hùng Hạng S · Aegis-Net", dist: "Đỉnh Quang", power: "Quang Năng Mặt Trời (Nova)", cost: "Hết pin lúc đêm/mưa gây tụt đường huyết ngủ gục; ngại là da phát sáng như đèn ngủ.", desc: "Anh hùng quốc dân hoàn hảo trên sóng truyền hình × đời thực hay quên ví, sợ mèo và mệt mỏi vì áp lực PR." },
   { name: "Dante Reyes", code: "STATIC", g: "M", age: 26, cat: "hero", role: "Phản Anh Hùng Tự Do", dist: "Phố Mưa", power: "Xung Điện & Chớp Dây Dẫn (Nova)", cost: "Quá tải làm chập cháy mọi đồ điện tử bán kính 5m (hỏng cả Wi-Fi/lò vi sóng khu trọ) và dựng tóc ngược.", desc: "Cà khịa, thực dụng vì tiền thuê nhà × âm thầm bảo vệ trẻ em Hố Sâu và mang mặc cảm mất đồng đội." },
-  { name: "Kuroda Ren", code: "PHANTOM-0", g: "M", age: 30, cat: "villain", role: "Siêu Phản Diện · Thủ Lĩnh Vết Nứt", dist: "Hố Sâu", power: "Bẻ Cong Trọng Lực + Áo Choàng Quang Học (Hybrid)", cost: "Quá ngưỡng gây đảo chiều tiền đình, chóng mặt và đau nửa đầu dữ dội.", desc: "Quý ông kịch tính thích cà khịa triết lý mid-fight × truy tìm kẻ đứng sau vụ che giấu Riftfall." },
-  { name: "Trần Hải Đăng", code: "THANH TRA", g: "M", age: 32, cat: "civic", role: "Thanh Tra Cảnh Sát Đặc Nhiệm", dist: "Đại Lộ Neon", power: "Súng Lưới EMP & Giáp Phản Lực Nhẹ (Core-Tech)", cost: "Giáp hay kẹt khớp khi trời ẩm; lương liên tục bị trừ vì hóa đơn đền đường siêu anh hùng phá.", desc: "Mặt lạnh, khô khan hay càm ràm biên bản × cực kỳ đáng tin cậy và không bao giờ bỏ rơi dân thường." },
+  { name: "Cassian Thorne", code: "PHANTOM-0", g: "M", age: 30, cat: "villain", role: "Siêu Phản Diện · Thủ Lĩnh Vết Nứt", dist: "Hố Sâu", power: "Bẻ Cong Trọng Lực + Áo Choàng Quang Học (Hybrid)", cost: "Quá ngưỡng gây đảo chiều tiền đình, chóng mặt và đau nửa đầu dữ dội.", desc: "Quý ông kịch tính thích cà khịa triết lý mid-fight × truy tìm kẻ đứng sau vụ che giấu Riftfall." },
+  { name: "Damian Brooks", code: "THANH TRA", g: "M", age: 32, cat: "civic", role: "Thanh Tra Cảnh Sát Đặc Nhiệm", dist: "Đại Lộ Neon", power: "Súng Lưới EMP & Giáp Phản Lực Nhẹ (Core-Tech)", cost: "Giáp hay kẹt khớp khi trời ẩm; lương liên tục bị trừ vì hóa đơn đền đường siêu anh hùng phá.", desc: "Mặt lạnh, khô khan hay càm ràm biên bản × cực kỳ đáng tin cậy và không bao giờ bỏ rơi dân thường." },
   { name: "Leo Vance", code: "GIZMO", g: "M", age: 24, cat: "tech", role: "Thiên Tài Công Nghệ Tự Do", dist: "Cảng Thép Nam", power: "Đàn Micro-Drone & Tay Cơ Khí (Core-Tech)", cost: "Nghiện espresso, phấn khích nói nhanh như bắn rap; drone tự ý 'độ' lại đồ gia dụng của khách.", desc: "Lầy lội hay làm nổ xưởng thử nghiệm × dị ứng việc phát minh của mình bị tập đoàn quân sự hóa." },
   { name: "Soren Lindqvist", code: "GLITCH", g: "M", age: 25, cat: "tech", role: "Hacker Bóng Ma", dist: "Hố Sâu", power: "Cảm Ứng Dữ Liệu Thần Kinh (Nova)", cost: "Quá tải thông tin bị 'loạn ngôn' — vô tình nói to suy nghĩ trong đầu hoặc hát nhạc quảng cáo spam.", desc: "Khó gần, thích hack biển quảng cáo Đỉnh Quang troll Aegis-Net × từng bị khai thác làm vũ khí tình báo." },
-  { name: "Minh Quân", code: "TRẠM DỪNG 0H", g: "M", age: 29, cat: "civic", role: "Thường Dân · Chủ Quán Mì Đêm", dist: "Phố Mưa", power: "Thường Dân + Sơ Cứu Chiến Trường", cost: "Bệnh nghề nghiệp: anh hùng hay phản diện chảy máu vào quán đều phải cất vũ khí ăn hết tô mì mới được đánh tiếp.", desc: "Ấm áp, mỏ hỗn dịu dàng, giữ vùng trung lập bất khả xâm phạm nổi tiếng nhất Phố Mưa." },
+  { name: "Mateo Alvarez", code: "TRẠM DỪNG 0H", g: "M", age: 29, cat: "civic", role: "Thường Dân · Chủ Quán Mì Đêm", dist: "Phố Mưa", power: "Thường Dân + Sơ Cứu Chiến Trường", cost: "Bệnh nghề nghiệp: anh hùng hay phản diện chảy máu vào quán đều phải cất vũ khí ăn hết tô mì mới được đánh tiếp.", desc: "Ấm áp, mỏ hỗn dịu dàng, giữ vùng trung lập bất khả xâm phạm nổi tiếng nhất Phố Mưa." },
   { name: "Marcus Cole", code: "AEGIS-IRON", g: "M", age: 34, cat: "hero", role: "Siêu Anh Hùng Hạng A · Aegis-Net", dist: "Đỉnh Quang", power: "Hóa Kim Loại Siêu Bền (Nova)", cost: "Nặng ~400kg khi bật giáp — làm nứt cầu thang, không đi thang máy thường được và bị nam châm hút dính.", desc: "Cục súc đáng yêu, luôn đứng mũi chịu đòn che cho đàn em × bí mật rất mê làm bánh ngọt." },
-  { name: "Vũ Hạ Vy", code: "VALKYRIE", g: "F", age: 27, cat: "hero", role: "Siêu Anh Hùng Hạng S · Đội Phó Aegis-Net", dist: "Đỉnh Quang", power: "Cánh Quang-Nhiệt & Kiếm Plasma (Hybrid)", cost: "Quá nhiệt làm vai bốc khói trắng và dễ tụt sức/cáu kỉnh khi dính đòn băng lạnh.", desc: "Kỷ luật thép, hay mắng tân binh × âm thầm gánh hậu quả truyền thông và áp lực hội đồng cho cả đội." },
+  { name: "Valeria Sterling", code: "VALKYRIE", g: "F", age: 27, cat: "hero", role: "Siêu Anh Hùng Hạng S · Đội Phó Aegis-Net", dist: "Đỉnh Quang", power: "Cánh Quang-Nhiệt & Kiếm Plasma (Hybrid)", cost: "Quá nhiệt làm vai bốc khói trắng và dễ tụt sức/cáu kỉnh khi dính đòn băng lạnh.", desc: "Kỷ luật thép, hay mắng tân binh × âm thầm gánh hậu quả truyền thông và áp lực hội đồng cho cả đội." },
   { name: "Selene Moreau", code: "VELVET VENOM", g: "F", age: 29, cat: "villain", role: "Siêu Phản Diện · Đạo Chích Ảo Ảnh", dist: "Hố Sâu", power: "Sương Ảo Ảnh & Pheromone Cảm Xúc (Nova)", cost: "Lạm dụng bị mất vị giác tạm thời và hắt xì làm vỡ tan màn ảo ảnh ngay giữa lúc tẩu thoát.", desc: "Quyến rũ, ranh mãnh, chuyên nhắm két sắt tài phiệt bẩn × dùng chiến lợi phẩm nuôi phòng khám ngầm." },
-  { name: "Kira Sato", code: "OVERDRIVE", g: "F", age: 23, cat: "hero", role: "Siêu Anh Hùng Hạng B · Tân Binh Tốc Độ", dist: "Đại Lộ Neon", power: "Siêu Tốc Độ Ngắn Hạn (Nova)", cost: "Phanh quán tính kém (hay trượt đâm biển quảng cáo) và đốt calo cực nhanh (chạy 30s ăn 3 hộp cơm).", desc: "Tăng động tấu hài, tràn đầy năng lượng × sâu bên trong luôn sợ mình không đủ giỏi làm anh hùng." },
-  { name: "Lâm Khả Hân", code: "TIA CHỚP ĐÊM", g: "F", age: 26, cat: "civic", role: "Nhà Báo Điều Tra Độc Lập", dist: "Đại Lộ Neon", power: "Kính Áp Tròng Ghi Hình & Phân Tích Nói Dối (Core-Tech)", cost: "Kính hết pin nhanh và nóng làm cay mắt; hay lao vào tâm vụ nổ liều hơn cả siêu anh hùng.", desc: "Nhạy bén, cứng đầu, hay dí micro hỏi xoáy × viết bài cực công tâm chống truyền thông bôi nhọ." },
+  { name: "Chloe Ramirez", code: "OVERDRIVE", g: "F", age: 23, cat: "hero", role: "Siêu Anh Hùng Hạng B · Tân Binh Tốc Độ", dist: "Đại Lộ Neon", power: "Siêu Tốc Độ Ngắn Hạn (Nova)", cost: "Phanh quán tính kém (hay trượt đâm biển quảng cáo) và đốt calo cực nhanh (chạy 30s ăn 3 hộp cơm).", desc: "Tăng động tấu hài, tràn đầy năng lượng × sâu bên trong luôn sợ mình không đủ giỏi làm anh hùng." },
+  { name: "Claire Bennett", code: "TIA CHỚP ĐÊM", g: "F", age: 26, cat: "civic", role: "Nhà Báo Điều Tra Độc Lập", dist: "Đại Lộ Neon", power: "Kính Áp Tròng Ghi Hình & Phân Tích Nói Dối (Core-Tech)", cost: "Kính hết pin nhanh và nóng làm cay mắt; hay lao vào tâm vụ nổ liều hơn cả siêu anh hùng.", desc: "Nhạy bén, cứng đầu, hay dí micro hỏi xoáy × viết bài cực công tâm chống truyền thông bôi nhọ." },
   { name: "Dr. Elena Kowalski", code: "NEXUS", g: "F", age: 31, cat: "tech", role: "Thiên Tài Công Nghệ · Giám Đốc Lab", dist: "Đỉnh Quang", power: "Khung Thần Kinh Từ Trường (Core-Tech)", cost: "Quá tải từ trường biến thành cục nam châm sống — chìa khóa, kẹp tóc, muỗng nĩa bay dính kín áo blouse.", desc: "Lạnh lùng, sắc sảo, ghét quan liêu × âm thầm chế thuốc ổn định tác dụng phụ dị năng cho người nghèo." },
-  { name: "Nyx", code: "CIPHER", g: "F", age: 24, cat: "tech", role: "Hacker & Môi Giới Tin Chợ Đen", dist: "Hố Sâu", power: "Mắt Quang Học + Virus Nano Phá Khóa (Core-Tech)", cost: "Quá công suất gây ù tai, mất màu thị giác 10 phút và cực kỳ ghét ánh nắng gắt.", desc: "Lém lỉnh, sòng phẳng từng đồng thông tin × đã nhận ai là đồng bọn thì trung thành tuyệt đối." },
-  { name: "Phương Linh", code: "TRUNG ÚY", g: "F", age: 28, cat: "civic", role: "Trung Úy Cảnh Sát Bắn Tỉa Đặc Nhiệm", dist: "Đại Lộ Neon", power: "Súng Bắn Tỉa Đạn Vô Hiệu Hóa Dị Năng (Core-Tech)", cost: "Đạn đặc chủng cực đắt (bắn trượt 1 viên viết tường trình 5 trang); bị say xe nặng nếu bị hero cõng bay.", desc: "Điềm tĩnh, chuẩn xác, ăn ý tuyệt đối với Hải Đăng × ngoài giờ trực thích sưu tầm gấu bông." },
-  { name: "Mina Park", code: "TẦNG TRỆT 24/7", g: "F", age: 25, cat: "civic", role: "Thường Dân · Chủ Tiệm Cà Phê & Sửa Đồ Hero", dist: "Phố Mưa", power: "Thường Dân + Trực Giác Nhận Diện Danh Tính Ẩn", cost: "Đoán danh tính ẩn chuẩn quá nên thỉnh thoảng lỡ miệng nhắc khéo làm hero giật mình — nhưng kín tiếng tuyệt đối.", desc: "Đời thường, ấm áp, chủ nhân góc trú ẩn bình yên và nguồn tin đồn vỉa hè chuẩn nhất Helios-9." }
+  { name: "Nyx Bellamy", code: "CIPHER", g: "F", age: 24, cat: "tech", role: "Hacker & Môi Giới Tin Chợ Đen", dist: "Hố Sâu", power: "Mắt Quang Học + Virus Nano Phá Khóa (Core-Tech)", cost: "Quá công suất gây ù tai, mất màu thị giác 10 phút và cực kỳ ghét ánh nắng gắt.", desc: "Lém lỉnh, sòng phẳng từng đồng thông tin × đã nhận ai là đồng bọn thì trung thành tuyệt đối." },
+  { name: "Natalie Novak", code: "TRUNG ÚY", g: "F", age: 28, cat: "civic", role: "Trung Úy Cảnh Sát Bắn Tỉa Đặc Nhiệm", dist: "Đại Lộ Neon", power: "Súng Bắn Tỉa Đạn Vô Hiệu Hóa Dị Năng (Core-Tech)", cost: "Đạn đặc chủng cực đắt (bắn trượt 1 viên viết tường trình 5 trang); bị say xe nặng nếu bị hero cõng bay.", desc: "Điềm tĩnh, chuẩn xác, ăn ý tuyệt đối với Damian × ngoài giờ trực thích sưu tầm gấu bông." },
+  { name: "Hannah Sullivan", code: "TẦNG TRỆT 24/7", g: "F", age: 25, cat: "civic", role: "Thường Dân · Chủ Tiệm Cà Phê & Sửa Đồ Hero", dist: "Phố Mưa", power: "Thường Dân + Trực Giác Nhận Diện Danh Tính Ẩn", cost: "Đoán danh tính ẩn chuẩn quá nên thỉnh thoảng lỡ miệng nhắc khéo làm hero giật mình — nhưng kín tiếng tuyệt đối.", desc: "Đời thường, ấm áp, chủ nhân góc trú ẩn bình yên và nguồn tin đồn vỉa hè chuẩn nhất Helios-9." }
 ];
 
 const OPENERS = [
   {
     origin: "Tân binh Hiệp hội Aegis-Net",
     title: "1. Tân Binh Aegis-Net (Đại Lộ Neon)",
-    text: `(Mở màn 1 — Tân binh Hiệp hội Aegis-Net tại Quảng Trường Hologram, Đại Lộ Neon)\nNgày đầu tiên nhận thẻ Tân Binh Hạng C của Aegis-Net, hệ thống tai nghe đã réo inh ỏi vì Kuroda Ren (Phantom-0) bẻ cong trọng lực nhấc bổng một chiếc xe bọc thép giữa ngã tư giờ tan tầm. Vũ Hạ Vy (Valkyrie) vừa hạ cánh với đôi cánh bốc hơi nóng giữa mưa phùn, liếc bạn ra lệnh chọn nhanh hướng xử lý trong khi Solaris đang tụt pin vì mưa, Kira sắp trượt phanh đâm vào xe bánh mì, Lâm Khả Hân đang giơ micro chạy sát rào chắn, còn Thanh tra Hải Đăng thì rút súng lưới EMP lẩm bẩm chửi ngân sách quận.\n\nBắt đầu`
+    text: `(Mở màn 1 — Tân binh Hiệp hội Aegis-Net tại Quảng Trường Hologram, Đại Lộ Neon)\nNgày đầu tiên nhận thẻ Tân Binh Hạng C của Aegis-Net, hệ thống tai nghe đã réo inh ỏi vì Cassian Thorne (Phantom-0) bẻ cong trọng lực nhấc bổng một chiếc xe bọc thép giữa ngã tư giờ tan tầm. Valeria Sterling (Valkyrie) vừa hạ cánh với đôi cánh bốc hơi nóng giữa mưa phùn, liếc bạn ra lệnh chọn nhanh hướng xử lý trong khi Solaris đang tụt pin vì mưa, Chloe sắp trượt phanh đâm vào xe bánh mì, Claire Bennett đang giơ micro chạy sát rào chắn, còn Thanh tra Damian thì rút súng lưới EMP lẩm bẩm chửi ngân sách quận.\n\nBắt đầu`
   },
   {
     origin: "Phản anh hùng tự do",
     title: "2. Phản Anh Hùng Tự Do (Phố Mưa)",
-    text: `(Mở màn 2 — Phản anh hùng tự do tại Quán Mì Đêm "Trạm Dừng 0h", Phố Mưa)\n23:40 trời mưa rả rích. Minh Quân vừa đặt tô mì nóng trước mặt Dante Reyes (Static) — kẻ tóc dựng đứng vì mới làm chập cháy cây ATM cách đó ba dãy phố — và nhắc khéo vết xước mới trên tay bạn. Đúng lúc ấy, Nyx (Cipher) lách qua màn mưa bước vào, ném con chip mã hóa lên bàn báo kèo ở Cảng Thép Nam trong 20 phút tới, nhưng cảnh báo Velvet Venom cũng vừa đánh hơi thấy mùi.\n\nBắt đầu`
+    text: `(Mở màn 2 — Phản anh hùng tự do tại Quán Mì Đêm "Trạm Dừng 0h", Phố Mưa)\n23:40 trời mưa rả rích. Mateo Alvarez vừa đặt tô mì nóng trước mặt Dante Reyes (Static) — kẻ tóc dựng đứng vì mới làm chập cháy cây ATM cách đó ba dãy phố — và nhắc khéo vết xước mới trên tay bạn. Đúng lúc ấy, Nyx Bellamy (Cipher) lách qua màn mưa bước vào, ném con chip mã hóa lên bàn báo kèo ở Cảng Thép Nam trong 20 phút tới, nhưng cảnh báo Velvet Venom cũng vừa đánh hơi thấy mùi.\n\nBắt đầu`
   },
   {
     origin: "Kỹ sư - Đặc vụ công nghệ",
     title: "3. Kỹ Sư – Đặc Vụ (Cảng Thép Nam)",
-    text: `(Mở màn 3 — Kỹ sư / Đặc vụ tại Xưởng Container số 14, Cảng Thép Nam)\n21:15, một con micro-drone của Leo Vance (Gizmo) vừa tự ý độ ấm đun nước thành pháo nhiệt mini làm bốc khói tím góc xưởng. Cửa cuốn sắt bật mở: Dr. Elena Kowalski (Nexus) bước vào với áo blouse dính lủng lẳng hai chiếc chìa khóa do quá tải từ trường, đi cùng Trung úy Phương Linh mang vali hợp kim chứa lõi Aether rò rỉ đang đếm ngược trước nửa đêm.\n\nBắt đầu`
+    text: `(Mở màn 3 — Kỹ sư / Đặc vụ tại Xưởng Container số 14, Cảng Thép Nam)\n21:15, một con micro-drone của Leo Vance (Gizmo) vừa tự ý độ ấm đun nước thành pháo nhiệt mini làm bốc khói tím góc xưởng. Cửa cuốn sắt bật mở: Dr. Elena Kowalski (Nexus) bước vào với áo blouse dính lủng lẳng hai chiếc chìa khóa do quá tải từ trường, đi cùng Trung úy Natalie Novak mang vali hợp kim chứa lõi Aether rò rỉ đang đếm ngược trước nửa đêm.\n\nBắt đầu`
   },
   {
     origin: "Phản diện hoàn lương",
     title: "4. Phản Diện Hoàn Lương (Hố Sâu)",
-    text: `(Mở màn 4 — Phản diện hoàn lương tại Trạm Bảo Trì Giáp Hố Sâu)\n01:05, tuần đầu ký hồ sơ hoàn lương tạm thời. Kuroda Ren (Phantom-0) và Selene Moreau (Velvet Venom) chặn lối ngay hành lang tầng ngầm, trêu ghẹo rằng trên mặt đất Thanh tra Hải Đăng và Valkyrie vừa nhận tin báo nặc danh tố bạn đánh cắp kho dữ liệu tối nay. Điện thoại bạn rung lên tin nhắn từ GLITCH: "Cửa thoát hiểm số 3 còn mở 90 giây. Lên tự minh oan hay xuống Hố Sâu với tôi — chọn đi."\n\nBắt đầu`
+    text: `(Mở màn 4 — Phản diện hoàn lương tại Trạm Bảo Trì Giáp Hố Sâu)\n01:05, tuần đầu ký hồ sơ hoàn lương tạm thời. Cassian Thorne (Phantom-0) và Selene Moreau (Velvet Venom) chặn lối ngay hành lang tầng ngầm, trêu ghẹo rằng trên mặt đất Thanh tra Damian và Valkyrie vừa nhận tin báo nặc danh tố bạn đánh cắp kho dữ liệu tối nay. Điện thoại bạn rung lên tin nhắn từ GLITCH: "Cửa thoát hiểm số 3 còn mở 90 giây. Lên tự minh oan hay xuống Hố Sâu với tôi — chọn đi."\n\nBắt đầu`
   },
   {
     origin: "Thường dân bất đắc dĩ",
     title: "5. Thường Dân Bất Đắc Dĩ (Phố Mưa)",
-    text: `(Mở màn 5 — Thường dân bất đắc dĩ tại Tiệm Cà Phê "Tầng Trệt 24/7", Phố Mưa)\n19:50, bạn chỉ ghé tiệm của Mina Park mua ly cà phê tối thì Kira Sato (Overdrive) phanh trượt lăn thẳng vào đống thùng xốp trước cửa, theo sau là Marcus Cole (Aegis-Iron) nặng 400kg bước tới làm nứt hai viên gạch thềm. Một hộp tinh thể Aether từ vụ rượt đuổi văng qua cửa sổ rơi ngay trước mũi giày bạn, lóe sáng xanh lơ đánh thức năng lực/thiết bị trên người bạn trước ánh mắt tròn xoe của cả ba.\n\nBắt đầu`
+    text: `(Mở màn 5 — Thường dân bất đắc dĩ tại Tiệm Cà Phê "Tầng Trệt 24/7", Phố Mưa)\n19:50, bạn chỉ ghé tiệm của Hannah Sullivan mua ly cà phê tối thì Chloe Ramirez (Overdrive) phanh trượt lăn thẳng vào đống thùng xốp trước cửa, theo sau là Marcus Cole (Aegis-Iron) nặng 400kg bước tới làm nứt hai viên gạch thềm. Một hộp tinh thể Aether từ vụ rượt đuổi văng qua cửa sổ rơi ngay trước mũi giày bạn, lóe sáng xanh lơ đánh thức năng lực/thiết bị trên người bạn trước ánh mắt tròn xoe của cả ba.\n\nBắt đầu`
   }
 ];
 
@@ -512,8 +512,8 @@ I. THÔNG SỐ NHẸ, TRANG BỊ & TÌNH TRẠNG HIỆN TẠI CỦA TÔI (USER)
 ====================================================================
 II. TRẠNG THÁI & QUAN HỆ VỚI DÀN 16 NHÂN VẬT CỐ ĐỊNH (ĐÃ GẶP HOẶC LIÊN QUAN IC)
 ====================================================================
-- Nhóm Nam (Solaris / Static / Phantom-0 / Trần Hải Đăng / Gizmo / Glitch / Minh Quân / Aegis-Iron):
-- Nhóm Nữ (Valkyrie / Velvet Venom / Overdrive / Lâm Khả Hân / Dr. Nexus / Cipher / Phương Linh / Mina Park):
+- Nhóm Nam (Solaris / Static / Phantom-0 / Damian Brooks / Gizmo / Glitch / Mateo Alvarez / Aegis-Iron):
+- Nhóm Nữ (Valkyrie / Velvet Venom / Overdrive / Claire Bennett / Dr. Nexus / Cipher / Natalie Novak / Hannah Sullivan):
 
 ====================================================================
 III. CÁC NHÂN VẬT PHỤ PHÁT SINH (NẾU CÓ)
@@ -674,7 +674,7 @@ document.getElementById("btnCopyXmlOpener").addEventListener("click", () => {
   copyText(buildXml() + "\n\n" + op.text, "Đã sao chép Hồ Sơ XML + Cảnh Mở Màn!");
 });
 document.getElementById("btnSampleFill").addEventListener("click", () => {
-  document.getElementById("pName").value = "Khánh An";
+  document.getElementById("pName").value = "Rowan Harper";
   document.getElementById("pCode").value = "ECHO";
   document.getElementById("pGender").value = "Mở tự do (BG/BL/GL)";
   document.getElementById("pAge").value = "";
