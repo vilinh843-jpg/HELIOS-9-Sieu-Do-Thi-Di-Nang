@@ -334,8 +334,20 @@
             </select>
           </div>
           <div class="field full">
-            <label for="pPower">Năng lực (Nova) / Công nghệ (Core-Tech) / Lai tạo</label>
-            <textarea id="pPower" placeholder="vd: [Lai Tạo] Điều khiển sóng âm kết hợp găng tay khuếch đại Core-Tech, bật nhảy và đẩy lùi đạn tầm trung."></textarea>
+            <label for="pPowerType">Phân loại Hệ Năng Lực (6 Hệ kiểu Siêu Năng Lực × Sci-Fi)</label>
+            <select id="pPowerType">
+              <option value="Hệ Phóng Thích / Nguyên Tố (Emitter)">1. Hệ Phóng Thích / Nguyên Tố (Quang, điện, băng/đông cứng, lửa, sóng âm, trọng lực...)</option>
+              <option value="Hệ Biến Đổi Cơ Thể (Transformation)">2. Hệ Biến Đổi Cơ Thể (Cơ thể mềm dẻo đàn hồi, hóa kim loại, đông cứng/hóa pha lê, hóa khói...)</option>
+              <option value="Hệ Cường Hóa & Thể Chất (Enhancement)">3. Hệ Cường Hóa & Thể Chất (Siêu tốc độ, siêu lực tích động năng, kháng thương, hồi phục...)</option>
+              <option value="Hệ Dị Hình Bẩm Sinh (Mutant)">4. Hệ Dị Hình Bẩm Sinh (Cánh sinh học, cổng thần kinh, giác quan thú, đuôi/móng vuốt 24/7...)</option>
+              <option value="Hệ Tinh Thần & Dị Luật (Mental / Utility)">5. Hệ Tinh Thần & Dị Luật (Cảm ứng mạng, ảo ảnh, đóng băng 3 giây, hoán đổi vị trí...)</option>
+              <option value="Hệ Công Nghệ Lõi (Core-Tech)">6. Hệ Công Nghệ Lõi (Giáp cơ khí, drone, vũ khí plasma/EMP, cấy ghép — không dị năng)</option>
+              <option value="Lai Tạo (Nova + Support Gear Core-Tech)">7. Lai Tạo (Kết hợp 1 hệ Dị Năng + Trang bị hỗ trợ Core-Tech)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="pPower">Mô tả chi tiết Năng lực / Trang bị</label>
+            <textarea id="pPower" placeholder="vd: Cơ thể mềm dẻo đàn hồi như cao su sinh học, né đòn vật lý và bật xa 20m; hoặc đóng băng tức thời bề mặt chạm tay..."></textarea>
           </div>
           <div class="field full">
             <label for="pDrawback">Giới hạn &amp; Tác dụng phụ bắt buộc (Cost khi &lt;25% năng lượng)</label>
@@ -637,13 +649,14 @@ document.getElementById("castFilters").addEventListener("click", (e) => {
 });
 
 // XML Profile Builder
-const fields = ["pName","pCode","pGender","pAge","pPronouns","pOrigin","pPower","pDrawback","pAppear","pPers","pSecret"];
+const fields = ["pName","pCode","pGender","pAge","pPronouns","pOrigin","pPowerType","pPower","pDrawback","pAppear","pPers","pSecret"];
 function escXml(s) {
   return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 function buildXml() {
   const v = id => document.getElementById(id).value.trim();
   const age = v("pAge") || "để mở";
+  const powerFull = `[${v("pPowerType")}] ${v("pPower") || "Mô tả năng lực / trang bị"}`;
   return `\`\`\`xml
 <user_profile>
   <name>${escXml(v("pName") || "[Tên nhân vật]")}</name>
@@ -653,7 +666,7 @@ function buildXml() {
   <pronouns>${escXml(v("pPronouns") || "Tự nhiên theo vai vế")}</pronouns>
   <origin>${escXml(v("pOrigin"))}</origin>
   <appearance>${escXml(v("pAppear") || "[Ngoại hình & trang phục/giáp]")}</appearance>
-  <power_or_tech>${escXml(v("pPower") || "[Phân loại Nova/Core-Tech/Hybrid & mô tả năng lực]")}</power_or_tech>
+  <power_or_tech>${escXml(powerFull)}</power_or_tech>
   <drawback>${escXml(v("pDrawback") || "[Giới hạn & Tác dụng phụ khi dưới 25% năng lượng]")}</drawback>
   <personality>${escXml(v("pPers") || "[Tính cách & gu tương tác]")}</personality>
   <secrets ooc_only="true">${escXml(v("pSecret") || "[Bí mật riêng — toàn bộ 16 NPC chưa biết]")}</secrets>
@@ -680,8 +693,9 @@ document.getElementById("btnSampleFill").addEventListener("click", () => {
   document.getElementById("pAge").value = "";
   document.getElementById("pPronouns").value = "tôi - cậu / tự nhiên theo vai vế";
   document.getElementById("pOrigin").value = "Phản anh hùng tự do";
-  document.getElementById("pPower").value = "[Lai Tạo] Điều khiển sóng xung kích âm thanh kết hợp vòng cổ khuếch đại Core-Tech, bật nhảy tầm trung và làm chệch hướng đạn.";
-  document.getElementById("pDrawback").value = "Dưới 25% năng lượng hoặc quá tải sẽ bị mất giọng hoàn toàn 15 phút và ù tai, chỉ có thể ra dấu tay hoặc gõ điện thoại.";
+  document.getElementById("pPowerType").value = "Hệ Biến Đổi Cơ Thể (Transformation)";
+  document.getElementById("pPower").value = "Cơ thể mềm dẻo đàn hồi như cao su sinh học — hấp thụ đòn vật lý, uốn lách qua khe hẹp và bật phóng tầm trung cực nhanh.";
+  document.getElementById("pDrawback").value = "Dưới 25% năng lượng hoặc kéo giãn quá ngưỡng sẽ bị chuột rút cứng đờ toàn thân trong 2 phút và rất sợ nhiệt độ đóng băng làm mất độ đàn hồi.";
   document.getElementById("pAppear").value = "Áo khoác chống sốc xanh đen bạc màu, găng tay hở ngón, dáng nhanh nhẹn.";
   document.getElementById("pPers").value = "Lầy lội hay cà khịa, mê đồ ăn đêm nhưng cực kỳ sống tình nghĩa khi đồng đội gặp nạn.";
   document.getElementById("pSecret").value = "Đang cất giấu một đoạn ghi âm bị xóa khỏi kho lưu trữ về Sự Kiện Vết Nứt 40 năm trước.";
